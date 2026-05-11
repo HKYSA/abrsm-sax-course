@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 ABRSM Saxophone Summer Course</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fdfbf7;
+            color: #4a3f35;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(217, 176, 110, 0.2);
+        }
+
+        .btn-gold {
+            background-color: #d9b06e;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: #c49a5b;
+            transform: translateY(-2px);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+        }
+
+        .date-item {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 0.875rem;
+        }
+
+        .date-active {
+            background-color: #d9b06e;
+            color: white;
+        }
+    </style>
+</head>
+<body class="pb-12">
+
+    <!-- Hero Section -->
+    <header class="relative h-[60vh] flex items-center justify-center overflow-hidden bg-[#2d241e]">
+        <div class="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1528143358801-413769178bb5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] bg-cover bg-center"></div>
+        <div class="relative z-10 text-center px-4">
+            <div class="inline-block px-4 py-1 mb-4 border border-[#d9b06e] text-[#d9b06e] tracking-widest text-sm uppercase">2026 Summer Special</div>
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">ABRSM Saxophone<br><span class="text-[#d9b06e]">暑期專項課程</span></h1>
+            <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto">讓小朋友在暑假完結前，達成 4 首完整曲目的演奏目標。</p>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 -mt-16 relative z-20">
+        
+        <!-- Intro Card -->
+        <section class="glass-card rounded-2xl p-8 shadow-xl mb-12">
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <div class="flex-1 text-center md:text-left">
+                    <h2 class="text-2xl font-bold mb-4">這個暑假，想小朋友完成什麼？</h2>
+                    <p class="mb-4 leading-relaxed">
+                        每到 5 月，家長都在忙於比較活動。但 ABRSM Performance Grade（錄影評核）不只是「上課」，而是需要穩定的練習來準備 4 首完整曲目。
+                    </p>
+                    <p class="text-sm italic text-gray-500">
+                        我們明白小朋友平時功課與補習繁重，因此今年特別針對「練習時間」提供兩種靈活方案。
+                    </p>
+                </div>
+                <div class="w-full md:w-1/3">
+                    <div class="chart-container">
+                        <canvas id="examChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Plans -->
+        <section class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold">🎼 方案選擇 (二選一)</h2>
+                <p class="text-gray-600 mt-2">根據您家庭的練習習慣，直接按需報名，無需事先評估。</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Plan A -->
+                <div class="bg-white rounded-xl shadow-lg border-t-4 border-[#d9b06e] p-8 hover:shadow-2xl transition-shadow">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-[#d9b06e]">精進 A 班</h3>
+                            <p class="text-sm text-gray-500">適合家中有固定練習時間</p>
+                        </div>
+                        <span class="text-4xl">🎷</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><span class="mr-2 text-green-500">✔</span> 總計 12 堂課程</li>
+                        <li class="flex items-center"><span class="mr-2 text-green-500">✔</span> 重點糾正技術與演繹</li>
+                        <li class="flex items-center"><span class="mr-2 text-green-500">✔</span> 適合能自主完成進度的學生</li>
+                    </ul>
+                    <button onclick="scrollToCalc('A')" class="w-full py-3 rounded-lg border border-[#d9b06e] text-[#d9b06e] font-bold hover:bg-[#d9b06e] hover:text-white transition-colors">查看預算</button>
+                </div>
+
+                <!-- Plan B -->
+                <div class="bg-white rounded-xl shadow-lg border-t-4 border-amber-800 p-8 hover:shadow-2xl transition-shadow">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-amber-800">強化 B 班</h3>
+                            <p class="text-sm text-gray-500">適合課餘繁忙、家中練習不足</p>
+                        </div>
+                        <span class="text-4xl">🔥</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center"><span class="mr-2 text-orange-500">✔</span> 總計 18 堂課程</li>
+                        <li class="flex items-center"><span class="mr-2 text-orange-500">✔</span> 在課堂上完成大部分練習</li>
+                        <li class="flex items-center"><span class="mr-2 text-orange-500">✔</span> 老師全程陪同練習與指導</li>
+                    </ul>
+                    <button onclick="scrollToCalc('B')" class="w-full py-3 rounded-lg border border-amber-800 text-amber-800 font-bold hover:bg-amber-800 hover:text-white transition-colors">查看預算</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule -->
+        <section class="mb-16">
+            <div class="bg-[#2d241e] text-white rounded-2xl overflow-hidden shadow-2xl">
+                <div class="p-8 md:p-12">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-8 border-b border-gray-600 pb-6">
+                        <div>
+                            <h2 class="text-3xl font-bold mb-2">📅 7–8 月暑期課表</h2>
+                            <p class="text-gray-400">極高彈性時段：每週兩課，逢星期二、六</p>
+                        </div>
+                        <div class="mt-4 md:mt-0 text-right">
+                            <span class="bg-[#d9b06e] px-3 py-1 rounded text-xs font-bold text-black uppercase">時段</span>
+                            <div class="text-xl mt-1">10:00 AM – 1:00 PM 之間</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div>
+                            <p class="mb-6 text-gray-300">請在報名時註明您心儀的時段，我們將根據學生的年級與程度編班，確保教學品質。</p>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center bg-white/10 p-3 rounded">
+                                    <span>精緻小組 (2人)</span>
+                                    <span class="font-bold">45 分鐘 / 堂</span>
+                                </div>
+                                <div class="flex justify-between items-center bg-white/10 p-3 rounded">
+                                    <span>精緻小組 (3人)</span>
+                                    <span class="font-bold">1 小時 / 堂</span>
+                                </div>
+                                <p class="text-xs text-gray-400 font-italic">* 若人數達 4 人，將自動拆分為兩個 2 人班。</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/5 p-6 rounded-xl">
+                            <h4 class="text-sm font-bold uppercase tracking-widest text-[#d9b06e] mb-4">上課日期</h4>
+                            <div class="space-y-4">
+                                <div class="flex gap-4 items-center">
+                                    <div class="w-12 text-center text-xs text-gray-400">星期二</div>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">7/7</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">14/7</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">21/7</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">28/7</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">4/8</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">11/8</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">18/8</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">25/8</span>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 items-center">
+                                    <div class="w-12 text-center text-xs text-gray-400">星期六</div>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">4/7</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">11/7</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">18/7</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">25/7</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">1/8</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">8/8</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">15/8</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">22/8</span>
+                                        <span class="bg-gray-700 px-2 py-1 rounded text-xs">29/8</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-4 border-t border-gray-700">
+                                    <span class="text-xs text-[#d9b06e]">特別加堂：8/31 (星期一)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator -->
+        <section id="calculator" class="mb-16 bg-[#f7f3ed] rounded-2xl p-8 border border-[#e5dfd5]">
+            <h2 class="text-2xl font-bold mb-8 text-center">學費即時計算器</h2>
+            
+            <div class="max-w-md mx-auto space-y-6">
+                <div>
+                    <label class="block text-sm font-medium mb-2">學生級別</label>
+                    <select id="gradeSelect" class="w-full p-3 rounded-lg border-gray-300 shadow-sm focus:ring-[#d9b06e] focus:border-[#d9b06e]" onchange="calculate()">
+                        <option value="260">Grade 1 – 3 ($260/堂)</option>
+                        <option value="320">Grade 4 – 5 ($320/堂)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">選擇方案</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="setPlan(12, this)" id="planA" class="py-3 rounded-lg border-2 border-[#d9b06e] bg-white text-[#d9b06e] font-bold">12 堂 (精進)</button>
+                        <button onclick="setPlan(18, this)" id="planB" class="py-3 rounded-lg border-2 border-transparent bg-white text-gray-500 font-bold hover:border-gray-300">18 堂 (強化)</button>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-gray-200">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-gray-600">每堂學費</span>
+                        <span id="displayRate" class="font-bold">$260</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-gray-600">課堂總數</span>
+                        <span id="displayLessons" class="font-bold">12 堂</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-[#d9b06e] text-white p-4 rounded-xl">
+                        <span class="text-lg">總額預計</span>
+                        <span id="displayTotal" class="text-3xl font-bold">$3,120</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="text-center">
+            <h2 class="text-2xl font-bold mb-6">準備好在這個暑假達成目標了嗎？</h2>
+            <p class="mb-8 text-gray-600">名額有限，時段將按報名確認次序安排。</p>
+            <a href="https://forms.gle/cbPDawDNS3mStz286" target="_blank" class="btn-gold px-12 py-4 rounded-full text-lg font-bold shadow-lg inline-block">
+                立即填寫報名表格 (Google Form)
+            </a>
+            <p class="mt-4 text-xs text-gray-400 italic">收到報名後，我們將盡快聯絡你確認最終上課時段</p>
+        </section>
+
+    </main>
+
+    <script>
+        // Chart Initialization
+        const ctx = document.getElementById('examChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['演奏穩定度', '技術掌握', '音樂表現', '曲目完整'],
+                datasets: [{
+                    data: [25, 25, 25, 25],
+                    backgroundColor: ['#d9b06e', '#4a3f35', '#a88a56', '#e5dfd5'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            boxWidth: 12,
+                            padding: 15,
+                            font: { size: 10 }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': 核心評分重點';
+                            }
+                        }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+
+        // Calculator Logic
+        let currentLessons = 12;
+
+        function setPlan(lessons, btn) {
+            currentLessons = lessons;
+            // Update UI
+            document.getElementById('planA').classList.remove('border-[#d9b06e]', 'text-[#d9b06e]');
+            document.getElementById('planB').classList.remove('border-[#d9b06e]', 'text-[#d9b06e]');
+            document.getElementById('planA').classList.add('border-transparent', 'text-gray-500');
+            document.getElementById('planB').classList.add('border-transparent', 'text-gray-500');
+            
+            btn.classList.remove('border-transparent', 'text-gray-500');
+            btn.classList.add('border-[#d9b06e]', 'text-[#d9b06e]');
+            
+            calculate();
+        }
+
+        function calculate() {
+            const rate = parseInt(document.getElementById('gradeSelect').value);
+            const total = rate * currentLessons;
+            
+            document.getElementById('displayRate').innerText = '$' + rate;
+            document.getElementById('displayLessons').innerText = currentLessons + ' 堂';
+            document.getElementById('displayTotal').innerText = '$' + total.toLocaleString();
+        }
+
+        function scrollToCalc(plan) {
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+            if(plan === 'A') {
+                setPlan(12, document.getElementById('planA'));
+            } else {
+                setPlan(18, document.getElementById('planB'));
+            }
+        }
+    </script>
+</body>
+</html>
